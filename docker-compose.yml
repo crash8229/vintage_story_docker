@@ -1,0 +1,18 @@
+services:
+  vintagestory:
+    container_name: vintagestory
+    image: vintagestory:${vs_version}
+    env_file: .env
+    build:
+      dockerfile: Dockerfile
+      context: .
+      args:
+        vs_uid: ${vs_uid}
+        vs_gid: ${vs_gid}
+        vs_version: ${vs_version}
+    ports:
+      - "42420:42420/tcp"
+      - "42420:42420/udp"
+    volumes:
+      - './server_data:/data'
+    restart: unless-stopped

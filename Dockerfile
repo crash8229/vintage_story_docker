@@ -28,6 +28,4 @@ USER vintagestory
 EXPOSE 42420/tcp
 EXPOSE 42420/udp
 
-COPY --chmod=755 start.sh /home/vintagestory/server/
-
-ENTRYPOINT [ "./start.sh" ]
+ENTRYPOINT [ "dotnet", "VintagestoryServer.dll", "--dataPath", "/data" ]
